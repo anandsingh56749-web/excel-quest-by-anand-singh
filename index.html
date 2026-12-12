@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel Quest · by Anand Rajpoot</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#222;--mute:#6b6558;--main:#c8622b;--green:#2d7a4f;--red:#c0392b;--line:#e4dfd3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Roboto,sans-serif;padding-bottom:90px}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px}
+h1{font-size:30px;margin:8px 0 4px}
+h2{font-size:20px;margin:18px 0 8px}
+.sub{color:var(--mute);margin:0 0 8px;font-size:15px}
+.by{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--main);margin-bottom:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.row{display:flex;gap:10px;margin:10px 0}
+.row>*{flex:1;min-width:0}
+.stat{text-align:center;font-weight:700;font-size:22px}
+.stat small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.bar{height:10px;background:#e4e0d5;border-radius:8px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;background:var(--main);width:0}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 8px;font-weight:600;color:var(--ink);width:100%}
+.btn:disabled{opacity:.5}
+.main{background:var(--main);border-color:var(--main);color:#fff;font-size:18px;padding:16px}
+.opt{display:block;width:100%;text-align:left;margin:10px 0;padding:14px;background:#fff;border:2px solid var(--line);border-radius:14px;font-size:16px;color:var(--ink)}
+.opt.ok{background:#e3f4ea;border-color:var(--green)}
+.opt.bad{background:#fbe5e2;border-color:var(--red)}
+.q{font-size:20px;font-weight:700;margin:14px 0 6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 8px}
+.exp{margin-top:12px;padding:12px;border-radius:12px;background:#fff7e6;border:2px solid #f0dca8;font-size:15px}
+.note{background:#fff;border-left:5px solid var(--main);border-radius:12px;padding:12px 14px;line-height:1.55;font-size:15px;margin:8px 0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--line);display:flex}
+.nav button{flex:1;border:0;background:none;padding:10px 0 14px;font-size:13px;color:var(--mute);font-weight:700}
+.nav button b{display:block;font-size:24px}
+.nav .on{color:var(--main)}
+.sec{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:18px;margin-top:14px;cursor:pointer}
+.sec span:last-child{font-size:15px;color:var(--mute)}
+.path{display:flex;flex-direction:column;gap:6px;margin:10px 0 6px}
+.node{display:flex;align-items:center;gap:12px;padding:6px 0}
+.dot{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;flex:none;border:4px solid var(--main);color:var(--main);background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.dot.done{background:var(--green);border-color:var(--green);color:#fff}
+.dot.lock{background:#d8d4c8;border-color:#d8d4c8;color:#fff}
+.dot.boss{border-style:dashed;font-size:30px}
+.node .t{font-weight:700;font-size:16px}
+.node .s{font-size:13px;color:var(--mute)}
+.stars{color:var(--main);letter-spacing:2px;font-size:14px}
+.list .card{margin:8px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.center{text-align:center}
+.big{font-size:56px;margin:10px 0}
+input[type=text]{font:inherit;width:100%;padding:14px;border:2px solid var(--line);border-radius:14px;margin:10px 0;background:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--mute)}
+.top button{border:0;background:none;font-size:22px;padding:4px 8px}
+.dark{background:#2b1d14;border-color:#2b1d14;color:#ffd98a;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.dark button{background:var(--main);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700}
+.promo{border:2px dashed #2f9e5e;background:#f2fff7;text-align:center;margin-top:14px}
+.promo .tag{display:inline-block;background:#e53935;color:#fff;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:700}
+.spons{background:linear-gradient(135deg,#fff3d6,#ffdfa6);border-color:#e0952b;margin-top:14px}
+.spons .tag{display:inline-block;background:#d98a1f;color:#fff;border-radius:8px;padding:3px 10px;font-size:12px;font-weight:800;letter-spacing:1px}
+a.go{display:block;text-decoration:none;background:var(--main);color:#fff;border-radius:12px;padding:12px;margin-top:10px;font-weight:700}
+.cert{border:6px double var(--main);background:#fffdf7;padding:26px 16px;text-align:center;border-radius:8px}
+.cert h2{font-size:26px;margin:8px 0;color:var(--main)}
+.cert .nm{font-size:30px;font-weight:800;margin:10px 0;border-bottom:2px solid var(--line);display:inline-block;padding:0 12px 4px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
+.mbox{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:360px}
+.mbox .mt{font-size:18px;font-weight:700;margin-bottom:6px;line-height:1.4}
+.mbox input{margin:12px 0 4px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="modal" id="modal"></div>
+<div class="nav" id="nav">
+  <button id="nHome" class="on" onclick="go('home')"><b>🏠</b>Home</button>
+  <button id="nLev" onclick="go('levels')"><b>🗺️</b>Levels</button>
+</div>
+
+<script>
+/* =====================================================
+   SETTINGS  (yahan se naam, topic aur promo badlo)
+   ===================================================== */
+const APP_TITLE = "Excel Quest";
+const SUBTITLE  = "Basic se Advanced Excel tak · Level-wise practice · Hinglish mein";
+const AUTHOR    = "Anand Rajpoot";
+const STORE_KEY = "excel_quest_v2";
+const ISSUER    = "Excel Quest";
+const RANKS = [[0,"Beginner"],[250,"Learner"],[700,"Achiever"],[1500,"Pro"],[2800,"Expert"],[4500,"Excel Master"]];
+
+/* Promo / Sponsor cards. Khali chhodna ho to [] kar do. */
+const PROMOS = [
+  /* {type:"promo", tag:"🔥 Most Popular Notes", title:"📝 Excel Shortcuts PDF", text:"Sabse zaroori shortcuts ek jagah", btn:"Download karein", link:"https://example.com"}, */
+  /* {type:"sponsor", title:"🏦 Aapki Dukaan ka Naam", text:"Services ki detail yahan", btn:"📞 Call karein", link:"tel:9999999999"} */
+];
+
+/* =====================================================
+   CONTENT  (sections -> days -> questions)
+   Q(sawal, sahi_jawab, [galat jawab...], hindi_hint, explanation)
+   ===================================================== */
+const Q = (q,right,wrongs,hint,exp)=>({q,right,wrongs,hint,exp});
+const SECTIONS = [
+ {title:"Foundation", icon:"🌱", days:[
+  {title:"Excel Kya Hai?", note:"<b>Excel</b> Microsoft ka <b>spreadsheet</b> software hai. Isme data ko rows aur columns ki table mein rakhte hain aur calculation karte hain.<br><br>• Poori file = <b>Workbook</b><br>• Workbook ke andar pages = <b>Worksheets</b>", qs:[
+    Q("Excel file ko kya kehte hain?","Workbook",["Cell","Range","Formula"],"Poori file ka naam.","Workbook = poori Excel file. Uske andar kai Worksheets hoti hain."),
+    Q("Workbook ke andar ke alag-alag pages ko kya kehte hain?","Worksheets",["Slides","Folders","Layers"],"Neeche tabs mein dikhti hain.","Worksheet = ek sheet. Neeche Sheet1, Sheet2 ke tabs se badal sakte hain."),
+    Q("Excel kis company ka software hai?","Microsoft",["Google","Adobe","Apple"],"Word aur PowerPoint wali company.","Excel Microsoft Office ka part hai."),
+    Q("Excel mainly kis kaam ke liye use hota hai?","Data ki calculation aur analysis",["Photo editing","Video banana","Games khelna"],"Table aur hisaab-kitaab.","Excel data store karne, calculate karne aur analyse karne ke liye hai.")
+  ]},
+  {title:"Cell, Row & Column", note:"• <b>Column</b> = khadi line, naam letters mein (A, B, C)<br>• <b>Row</b> = padi line, naam numbers mein (1, 2, 3)<br>• <b>Cell</b> = jahan row aur column milte hain, jaise <b>B3</b><br>• <b>Range</b> = cells ka group, jaise <b>A1:B3</b><br>• <b>Name Box</b> selected cell ka address dikhata hai.", qs:[
+    Q("Column C aur Row 5 ka cell address?","C5",["5C","C-5","E3"],"Pehle column letter, phir row number.","Cell address = Column + Row, isliye C5."),
+    Q("Range A1:B3 mein kitne cells hote hain?","6",["3","4","5"],"2 columns × 3 rows.","A aur B = 2 columns, 1 se 3 = 3 rows. 2 × 3 = 6."),
+    Q("Selected cell ka address kahan dikhta hai?","Name Box",["Status Bar","Ribbon","Sheet Tab"],"Formula bar ke left side mein.","Name Box formula bar ke baayen taraf hota hai."),
+    Q("Excel mein columns ko kis se naam diya jata hai?","Letters (A, B, C)",["Numbers","Symbols","Colors"],"Rows ke liye numbers hote hain.","Columns = letters, Rows = numbers.")
+  ]},
+  {title:"Data Entry & Format", note:"• Number cell mein <b>right side</b> aata hai, text <b>left side</b><br>• <b>Ctrl+B</b> bold, <b>Ctrl+I</b> italic, <b>Ctrl+U</b> underline<br>• Lamba text multiple lines mein: <b>Wrap Text</b><br>• Cells ko jodna: <b>Merge &amp; Center</b>", qs:[
+    Q("Cell mein number by default kis taraf aata hai?","Right",["Left","Center","Neeche"],"Text left mein aata hai.","Number right aur text left align hota hai. Isse pata chalta hai data number hai ya text."),
+    Q("Bold karne ka shortcut?","Ctrl+B",["Ctrl+O","Ctrl+D","Ctrl+K"],"B = Bold","Ctrl+B bold, Ctrl+I italic, Ctrl+U underline."),
+    Q("Lamba text ek cell mein multiple lines mein dikhane ke liye?","Wrap Text",["Merge Cells","Freeze Panes","Sort"],"Text lapet do.","Wrap Text text ko cell ki width ke hisaab se agli line mein le jata hai."),
+    Q("Kai cells ko jod kar ek bada cell banane ka option?","Merge & Center",["Split Cells","Wrap Text","Fill Color"],"Merge = milana.","Merge & Center Home tab mein hota hai. Title banane mein kaam aata hai.")
+  ]},
+  {title:"Shortcuts & AutoFill", note:"• <b>Ctrl+C</b> copy, <b>Ctrl+V</b> paste, <b>Ctrl+X</b> cut<br>• <b>Ctrl+Z</b> undo, <b>Ctrl+Y</b> redo<br>• <b>Ctrl+A</b> sab select, <b>Ctrl+S</b> save<br>• <b>F2</b> cell edit<br>• Cell ke kone ka chhota square = <b>Fill Handle</b>, neeche kheencho to series ya formula bhar jata hai.", qs:[
+    Q("Galti se kuch delete ho gaya, wapas laane ka shortcut?","Ctrl+Z",["Ctrl+D","Ctrl+B","Ctrl+K"],"Z = Undo","Ctrl+Z last action undo karta hai."),
+    Q("Poori sheet select karne ka shortcut?","Ctrl+A",["Ctrl+S","Ctrl+E","Ctrl+L"],"A = All","Ctrl+A sab kuch select kar deta hai."),
+    Q("Cell ke andar ka data edit karne ki key?","F2",["F5","F7","F12"],"Function key, number 2.","F2 se cell edit mode mein aa jata hai."),
+    Q("Cell ke kone ka chhota square jisse 1,2,3 series neeche bhar sakte hain?","Fill Handle",["Cursor","Anchor","Border"],"Neeche kheencho.","Fill Handle drag karne se series ya formula auto fill ho jata hai.")
+  ]}
+ ]},
+ {title:"Formulas", icon:"🧮", days:[
+  {title:"Basic Formulas", note:"• Formula hamesha <b>=</b> se shuru hota hai<br>• Symbols: <b>+</b> jod, <b>-</b> ghata, <b>*</b> guna, <b>/</b> bhaag<br>• Pehle <b>bracket</b>, phir guna/bhaag, phir jod/ghata<br><br>Example: =10+5*2 ka answer 20 hota hai.", qs:[
+    Q("Excel mein har formula kis se shuru hota hai?","=",["#","@","$"],"Barabar ka chinh.","Bina = ke Excel use normal text samajhta hai."),
+    Q("=10+5*2 ka answer?","20",["30","25","17"],"Pehle guna hota hai.","Pehle 5*2 = 10, phir 10+10 = 20."),
+    Q("=(10+5)*2 ka answer?","30",["20","25","15"],"Bracket pehle.","Bracket ke andar 10+5 = 15, phir 15*2 = 30."),
+    Q("Excel mein multiply karne ke liye kaunsa symbol?","*",["x","×","%"],"Keyboard par 8 ke upar.","Multiply = *, Divide = /.")
+  ]},
+  {title:"SUM & AVERAGE", note:"• <b>=SUM(A1:A5)</b> total deta hai<br>• <b>=AVERAGE(A1:A5)</b> average deta hai<br>• <b>:</b> (colon) range batata hai, <b>,</b> (comma) alag cells<br>• AutoSum shortcut: <b>Alt+=</b>", qs:[
+    Q("A1 se A5 tak ka total nikalne ka formula?","=SUM(A1:A5)",["=ADD(A1:A5)","=TOTAL(A1-A5)","=PLUS(A1,A5)"],"Total ke liye SUM.","SUM range ke saare numbers jodta hai."),
+    Q("A1:A3 mein 10, 20, 30 hai. =AVERAGE(A1:A3) ka answer?","20",["60","10","30"],"Total 60, teen se bhaag.","(10+20+30) / 3 = 20."),
+    Q("A1:A3 mein 10, 20, 30 hai. =SUM(A1:A3) ka answer?","60",["20","30","600"],"Teeno ko jodo.","10 + 20 + 30 = 60."),
+    Q("AutoSum ka shortcut?","Alt+=",["Ctrl+=","Shift+S","Alt+S"],"Alt ke saath barabar ka chinh.","Alt+= dabane se SUM formula apne aap lag jata hai.")
+  ]},
+  {title:"COUNT, MAX, MIN", note:"• <b>COUNT</b> sirf numbers wale cells ginta hai<br>• <b>COUNTA</b> khali ke alawa sab cells ginta hai<br>• <b>MAX</b> sabse bada, <b>MIN</b> sabse chhota", qs:[
+    Q("Numbers wale cells ginne ka function?","COUNT",["SUM","NUM","TOTAL"],"Ginti = count.","COUNT sirf numbers ginta hai, text nahi."),
+    Q("Sabse bada number nikalne ka function?","MAX",["BIG","TOP","HIGH"],"Maximum.","=MAX(A1:A10) sabse bada number deta hai."),
+    Q("Sabse chhota number nikalne ka function?","MIN",["LOW","SMALL1","BOTTOM"],"Minimum.","=MIN(A1:A10) sabse chhota number deta hai."),
+    Q("Khali ke alawa saare cells (text bhi) ginne ka function?","COUNTA",["COUNT","COUNTBLANK","SUM"],"COUNT ke aage A.","COUNTA text aur numbers dono ginta hai.")
+  ]},
+  {title:"IF, AND, OR", note:"• <b>=IF(condition, sahi_ho_to, galat_ho_to)</b><br>Example: =IF(A1>=33,\"Pass\",\"Fail\")<br>• <b>AND</b> = saari conditions sahi honi chahiye<br>• <b>OR</b> = koi ek bhi sahi ho to chalega", qs:[
+    Q("A1 = 25. =IF(A1>=33,\"Pass\",\"Fail\") ka answer?","Fail",["Pass","25","Error"],"25, 33 se chhota hai.","Condition galat hai, isliye doosra result \"Fail\" aata hai."),
+    Q("IF function ka sahi syntax?","IF(condition, sahi, galat)",["IF(sahi, galat, condition)","IF(galat, condition)","IF(condition)"],"Pehle condition.","Pehle condition, phir sahi hone par result, phir galat hone par result."),
+    Q("AND function kab TRUE deta hai?","Jab saari conditions sahi hon",["Jab koi ek sahi ho","Jab sab galat ho","Hamesha"],"AND = aur.","AND mein saari conditions sahi honi chahiye."),
+    Q("=OR(5>10, 3<4) ka answer?","TRUE",["FALSE","5","Error"],"Doosri condition sahi hai.","OR mein ek bhi condition sahi ho to TRUE milta hai. 3<4 sahi hai.")
+  ]}
+ ]},
+ {title:"Data Skills", icon:"📊", days:[
+  {title:"Text Functions", note:"• <b>LEN</b> characters ginta hai<br>• <b>UPPER / LOWER</b> capital / small<br>• <b>TRIM</b> extra spaces hatata hai<br>• <b>&amp;</b> text jodta hai: =A1&amp;\" \"&amp;B1", qs:[
+    Q("=LEN(\"Hello\") ka answer?","5",["4","6","Hello"],"Letters ginti karo.","H-e-l-l-o = 5 characters."),
+    Q("=UPPER(\"anand\") ka answer?","ANAND",["Anand","anand","aNAND"],"Upper = bade letters.","UPPER sab letters capital kar deta hai."),
+    Q("TRIM function kya karta hai?","Extra spaces hatata hai",["Text delete karta hai","Text bold karta hai","Text copy karta hai"],"Trim = chhantna.","TRIM shuru, end aur beech ke extra spaces hata deta hai."),
+    Q("A1 = Anand, B1 = Rajpoot. =A1&\" \"&B1 ka answer?","Anand Rajpoot",["AnandRajpoot","Anand&Rajpoot","Error"],"Beech mein space bhi jud raha hai.","& text jodta hai. Beech ka \" \" ek space add karta hai.")
+  ]},
+  {title:"Lookup & References", note:"• <b>VLOOKUP</b> table ke <b>pehle column</b> mein value dhoondhta hai<br>• Aakhri argument <b>FALSE</b> = exact match<br>• <b>XLOOKUP</b> naya function hai, left-right dono dekh sakta hai<br>• <b>$A$1</b> = absolute reference (lock), shortcut <b>F4</b>", qs:[
+    Q("VLOOKUP value ko table ke kis column mein dhoondhta hai?","Pehle column",["Aakhri column","Beech wale","Kisi bhi"],"Table ki shuruaat mein.","VLOOKUP hamesha table ke pehle (left) column mein search karta hai."),
+    Q("VLOOKUP mein exact match ke liye aakhri argument?","FALSE",["TRUE","0.5","YES"],"Sahi match chahiye, andaza nahi.","FALSE (ya 0) exact match deta hai."),
+    Q("$A$1 mein $ ka matlab?","Cell reference lock (absolute)",["Dollar currency","Error","Percent"],"Copy karne par cell nahi badlega.","$A$1 formula copy karne par bhi A1 hi rahega. Shortcut: F4."),
+    Q("XLOOKUP, VLOOKUP se kaise behtar hai?","Left side ke columns mein bhi dhoondh sakta hai",["Sirf text dhoondhta hai","Sirf numbers dhoondhta hai","Kuch nahi karta"],"Direction ki limit nahi.","VLOOKUP sirf right mein value laa sakta hai, XLOOKUP dono taraf kaam karta hai.")
+  ]},
+  {title:"Sort, Filter, Duplicates", note:"• <b>Sort</b> data ko order mein lagata hai (A to Z, chhota se bada)<br>• <b>Filter</b> sirf matching rows dikhata hai, delete nahi karta<br>• <b>Remove Duplicates</b> repeat rows hata deta hai<br>• Filter on/off: <b>Ctrl+Shift+L</b>", qs:[
+    Q("Sort A to Z kya karta hai?","Data ko order mein lagata hai",["Data jod deta hai","Data chhupata hai","Data copy karta hai"],"Order = tarteeb.","Sort alphabetical ya number ke order mein arrange karta hai."),
+    Q("Filter lagane se data ka kya hota hai?","Sirf matching rows dikhti hain",["Baaki data delete ho jata hai","Data badal jata hai","File lock ho jati hai"],"Baaki rows sirf chhup jati hain.","Filter delete nahi karta, sirf dikhane wali rows chunta hai."),
+    Q("Repeat hui rows hatane ka tool?","Remove Duplicates",["Wrap Text","Freeze Panes","Find"],"Duplicate = ek jaisa.","Data tab mein Remove Duplicates repeat rows hata deta hai."),
+    Q("Filter on/off karne ka shortcut?","Ctrl+Shift+L",["Ctrl+F","Ctrl+Alt+L","Shift+F"],"Ctrl, Shift aur L.","Ctrl+Shift+L filter dropdown on/off karta hai.")
+  ]},
+  {title:"Charts & Pivot Table", note:"• <b>Line chart</b>: time ke saath badlav<br>• <b>Pie chart</b>: poore ka hissa<br>• <b>Bar/Column</b>: cheezon ki tulna<br>• <b>Pivot Table</b>: bade data ka quick summary (Insert tab mein)", qs:[
+    Q("Time ke saath trend dikhane ke liye best chart?","Line chart",["Pie chart","Donut chart","Map chart"],"Samay ke saath chalne wali line.","Line chart mahine ya saal ke saath badlav dikhata hai."),
+    Q("Poore mein se hissa dikhane ke liye best chart?","Pie chart",["Line chart","Scatter chart","Stock chart"],"Pizza ke slices jaisa.","Pie chart percentage share dikhata hai."),
+    Q("Bade data ka summary kuch clicks mein banane ka tool?","Pivot Table",["Page Break","Spell Check","Track Changes"],"Rows aur columns ghuma sakte hain.","Pivot Table total, count, average jaise summary turant bana deta hai."),
+    Q("Pivot Table kis tab mein milta hai?","Insert",["Home","View","Review"],"Naya cheez jodne wala tab.","Insert > PivotTable.")
+  ]}
+ ]},
+ {title:"Smart Functions", icon:"🧩", days:[
+  {title:"SUMIF, COUNTIF, AVERAGEIF", note:"Condition ke basis par calculation:<br>• <b>=SUMIF(range, criteria, sum_range)</b><br>• <b>=COUNTIF(range, criteria)</b><br>• <b>=AVERAGEIF(range, criteria, average_range)</b><br><br>Wildcards: <b>*</b> = kuch bhi (kitne bhi characters), <b>?</b> = ek character.<br>Example: =COUNTIF(A:A,\"A*\") A se shuru hone wale cells ginta hai.", qs:[
+    Q("Kisi condition ke basis par total nikalne ka function?","SUMIF",["SUMTOTAL","ADDIF","TOTALIF"],"SUM + IF.","SUMIF sirf wahi values jodta hai jo condition match karti hain."),
+    Q("=COUNTIF(A1:A10,\"&gt;50\") kya karta hai?","50 se bade numbers ginta hai",["50 se bade numbers jodta hai","50 se chhote numbers ginta hai","Sab cells ginta hai"],"COUNT = ginti.","COUNTIF condition match karne wale cells ki ginti deta hai."),
+    Q("SUMIF ka sahi syntax?","SUMIF(range, criteria, sum_range)",["SUMIF(sum_range, range, criteria)","SUMIF(criteria, range)","SUMIF(range, sum_range, criteria)"],"Pehle range jahan condition check hogi.","Pehle condition wali range, phir condition, phir jis range ko jodna hai."),
+    Q("Wildcard jo kitne bhi characters ki jagah le sakta hai?","* (asterisk)",["? (question mark)","# (hash)","% (percent)"],"Star = bahut sare.","* kitne bhi characters ke liye, ? sirf ek character ke liye.")
+  ]},
+  {title:"SUMIFS, COUNTIFS (Multiple Conditions)", note:"Ek se zyada conditions ek saath:<br>• <b>=SUMIFS(sum_range, range1, crit1, range2, crit2…)</b><br>• <b>=COUNTIFS(range1, crit1, range2, crit2…)</b><br>• <b>=AVERAGEIFS(avg_range, range1, crit1…)</b><br><br>Dhyan do: SUMIFS mein <b>sum_range sabse pehle</b> aata hai, SUMIF mein sabse aakhir mein. Saari conditions <b>AND</b> logic se chalti hain.", qs:[
+    Q("Multiple conditions ke saath ginti karne ka function?","COUNTIFS",["COUNTIF","COUNTALL","COUNTMANY"],"Aage S laga hai.","COUNTIFS mein 127 tak conditions de sakte hain."),
+    Q("SUMIFS mein sum_range kahan aati hai?","Sabse pehle",["Sabse aakhir mein","Beech mein","Zaroori nahi"],"SUMIF se ulta.","=SUMIFS(sum_range, criteria_range1, criteria1, ...)"),
+    Q("SUMIFS mein do conditions di hain. Row kab count hogi?","Jab dono conditions sahi hon",["Jab koi ek sahi ho","Jab dono galat ho","Hamesha"],"AND logic.","SUMIFS mein saari conditions ek saath sahi honi chahiye."),
+    Q("Kis function se multiple conditions ka average nikalte hain?","AVERAGEIFS",["AVGIFS","MEANIFS","AVERAGEMANY"],"AVERAGE + IFS.","=AVERAGEIFS(avg_range, range1, crit1, range2, crit2)")
+  ]},
+  {title:"Date & Time Functions", note:"• <b>=TODAY()</b> aaj ki date<br>• <b>=NOW()</b> date + time<br>• <b>=DATE(2026,12,9)</b> date banata hai<br>• <b>YEAR, MONTH, DAY</b> date ke hisse nikalte hain<br>• <b>=DATEDIF(start,end,\"Y\")</b> poore saal ka antar (\"M\" mahine, \"D\" din)<br>• <b>=NETWORKDAYS(start,end)</b> working days (Sat-Sun chhodkar)<br>• <b>=EDATE(date, 3)</b> 3 mahine baad ki date<br><br>Excel mein date asal mein ek <b>serial number</b> hota hai.", qs:[
+    Q("Aaj ki date dene wala function?","=TODAY()",["=DATE()","=NOW","=CURRENT()"],"Aaj = today.","TODAY() sirf date deta hai, time nahi."),
+    Q("Date aur time dono dene wala function?","=NOW()",["=TODAY()","=TIME()","=DATETIME()"],"Abhi = now.","NOW() abhi ki date aur time deta hai."),
+    Q("Do dates ke beech working days (Sat-Sun chhodkar) ginne ka function?","NETWORKDAYS",["DAYS","WORKDAY","DATEDIF"],"Network days = kaam ke din.","NETWORKDAYS weekends ko chhod deta hai. Holidays bhi de sakte hain."),
+    Q("Excel andar se date ko kis roop mein store karta hai?","Serial number",["Text","Image","Binary code"],"1 January 1900 = 1.","Date ek number hoti hai, isliye usme jod-ghata kar sakte hain.")
+  ]},
+  {title:"Text Functions (LEFT, MID, RIGHT)", note:"• <b>=LEFT(text, n)</b> shuru ke n characters<br>• <b>=RIGHT(text, n)</b> aakhir ke n characters<br>• <b>=MID(text, start, n)</b> beech se<br>• <b>=FIND(\"x\", text)</b> position batata hai<br>• <b>=SUBSTITUTE(text, old, new)</b> badalta hai<br>• <b>=TEXTJOIN(\",\", TRUE, A1:A5)</b> delimiter ke saath jodta hai", qs:[
+    Q("=LEFT(\"EXCEL\",2) ka answer?","EX",["EXC","EL","CE"],"Left se 2 letters.","LEFT shuru se characters leta hai."),
+    Q("=MID(\"EXCEL\",2,3) ka answer?","XCE",["EXC","CEL","XC"],"2nd letter se 3 letters.","MID(text, start, n): 2nd position se 3 characters = XCE."),
+    Q("=RIGHT(\"EXCEL\",3) ka answer?","CEL",["EXC","XCE","EL"],"Aakhir se 3 letters.","RIGHT end se characters leta hai."),
+    Q("=SUBSTITUTE(\"a-b-c\",\"-\",\"/\") ka answer?","a/b/c",["a-b-c","abc","a/b-c"],"Sab \"-\" badal jayenge.","SUBSTITUTE har match ko naye text se badal deta hai.")
+  ]},
+  {title:"Math & Rounding", note:"• <b>=ROUND(3.14159,2)</b> = 3.14<br>• <b>=ROUNDUP(2.1,0)</b> = 3, <b>ROUNDDOWN</b> neeche<br>• <b>=INT(7.9)</b> = 7<br>• <b>=MOD(10,3)</b> = 1 (bhaag ka bacha hua)<br>• <b>=ABS(-5)</b> = 5<br>• <b>=PRODUCT(2,3,4)</b> = 24<br>• <b>=SUMPRODUCT(A1:A2,B1:B2)</b> = A1*B1 + A2*B2<br>• <b>=RAND()</b> 0 se 1 ke beech random, <b>RANDBETWEEN(1,100)</b>", qs:[
+    Q("=ROUND(3.14159,2) ka answer?","3.14",["3.1","3.15","3"],"2 decimal places.","ROUND(number, digits) dasamlav ke baad digits tak round karta hai."),
+    Q("=MOD(10,3) ka answer?","1",["3","0","3.33"],"10 mein 3 teen baar jata hai, bacha kya?","MOD bhaag ke baad bacha hua hissa (remainder) deta hai."),
+    Q("=ROUNDUP(2.1,0) ka answer?","3",["2","2.1","1"],"Hamesha upar ki taraf.","ROUNDUP number ko hamesha upar round karta hai."),
+    Q("A1:A2 = 1,2 aur B1:B2 = 3,4. =SUMPRODUCT(A1:A2,B1:B2) ka answer?","11",["10","14","24"],"1×3 + 2×4","SUMPRODUCT har pair ko guna karke jod deta hai: 3 + 8 = 11.")
+  ]}
+ ]},
+ {title:"Lookup & Errors", icon:"🔎", days:[
+  {title:"VLOOKUP & HLOOKUP", note:"<b>=VLOOKUP(value, table, col_index, [exact])</b><br>• col_index = result table ke kaunse column se aayega<br>• Aakhri argument <b>FALSE</b> = exact match, <b>TRUE</b> = approximate (data <b>ascending sorted</b> hona chahiye)<br>• Value na mile to <b>#N/A</b><br><br><b>HLOOKUP</b> wahi kaam <b>rows</b> (horizontal) mein karta hai.", qs:[
+    Q("HLOOKUP kis direction mein dhoondhta hai?","Pehli row mein (horizontal)",["Pehle column mein","Kisi bhi cell mein","Sirf last row mein"],"H = Horizontal.","HLOOKUP table ki pehli row mein value dhoondhta hai."),
+    Q("VLOOKUP ka col_index_num kya batata hai?","Result table ke kaunse column se aayega",["Kaunsa column dhoondhna hai","Kitne columns hain","Sheet number"],"Table ke andar ka column number.","Agar table B:E hai aur result D se chahiye, to col_index = 3."),
+    Q("VLOOKUP ko value na mile to kya error aata hai?","#N/A",["#REF!","#DIV/0!","#NAME?"],"N/A = Not Available.","Exact match mein value na milne par #N/A aata hai."),
+    Q("Approximate match (TRUE) ke liye lookup column kaisa hona chahiye?","Ascending sorted",["Descending sorted","Random","Sirf text"],"Chhote se bade.","Approximate match mein data ascending order mein hona zaroori hai.")
+  ]},
+  {title:"INDEX & MATCH", note:"• <b>=MATCH(value, range, 0)</b> position (number) batata hai<br>• <b>=INDEX(range, position)</b> us position ki value deta hai<br>• Dono saath: <b>=INDEX(C2:C10, MATCH(F1, A2:A10, 0))</b><br><br>Fayda: left side bhi lookup, aur beech mein column insert karne se formula nahi tootta.", qs:[
+    Q("MATCH function kya return karta hai?","Position (number)",["Value","Cell ka color","Row delete"],"Kahan mila, ye batata hai.","MATCH batata hai ki value range mein kaunsi position par hai."),
+    Q("=INDEX(A1:A10,3) kya deta hai?","A3 ki value",["A1 ki value","A10 ki value","3 cells ka total"],"Range ki 3rd position.","INDEX range mein diye gaye position ki value deta hai."),
+    Q("=MATCH(\"C\",{\"A\",\"B\",\"C\"},0) ka answer?","3",["2","1","C"],"C teesre number par hai.","MATCH 0 ke saath exact match deta hai, aur position 3 hai."),
+    Q("INDEX-MATCH, VLOOKUP se kis cheez mein behtar hai?","Left side ki value bhi nikal sakta hai",["Sirf text pe chalta hai","Kam type karna padta hai","Hamesha tez hai"],"VLOOKUP ki ek limitation.","VLOOKUP sirf right side laa sakta hai. INDEX-MATCH dono taraf kaam karta hai.")
+  ]},
+  {title:"XLOOKUP", note:"<b>=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])</b><br>• Default <b>exact match</b><br>• Left/right dono taraf dhoondh sakta hai<br>• <b>if_not_found</b> se #N/A ki jagah apna message<br>• Excel 2021 aur Microsoft 365 mein milta hai", qs:[
+    Q("XLOOKUP ka pehla argument kya hota hai?","Dhoondhne wali value",["Return range","Table","Column number"],"Kya dhoondhna hai.","Pehle lookup_value, phir lookup_array, phir return_array."),
+    Q("XLOOKUP mein #N/A ki jagah apna message dene wala argument?","if_not_found",["error_text","fallback","else"],"Na mile to?","4th argument if_not_found hai, jaise \"Nahi mila\"."),
+    Q("XLOOKUP ka default match type?","Exact match",["Approximate","Wildcard","Sorted"],"VLOOKUP se alag, TRUE/FALSE nahi dena.","XLOOKUP default mein exact match karta hai."),
+    Q("XLOOKUP kin versions mein milta hai?","Excel 2021 aur Microsoft 365",["Sirf Excel 2007","Sirf Mac","Sab purane versions"],"Naya function.","Purane Excel (2016, 2019) mein XLOOKUP nahi hota.")
+  ]},
+  {title:"Errors & IFERROR", note:"• <b>#DIV/0!</b> zero se bhaag<br>• <b>#N/A</b> value nahi mili<br>• <b>#REF!</b> reference delete ho gaya<br>• <b>#NAME?</b> function ya naam galat likha<br>• <b>#VALUE!</b> galat type ka data<br>• <b>#####</b> column chhota hai<br><br><b>=IFERROR(formula, \"message\")</b> error aane par apna result dikhata hai.", qs:[
+    Q("Kisi number ko 0 se bhaag karne par kaunsa error aata hai?","#DIV/0!",["#N/A","#REF!","#VALUE!"],"DIV = division.","Zero se bhaag allowed nahi, isliye #DIV/0! aata hai."),
+    Q("Function ka naam galat likhne par kaunsa error aata hai?","#NAME?",["#REF!","#N/A","#NUM!"],"Name samajh nahi aaya.","Jaise =SUMM(A1:A5) likhne par #NAME? aayega."),
+    Q("Kis cell ko delete karne se #REF! error aata hai?","Jis cell ka formula mein reference tha",["Khali cell","Koi bhi nahi","Sirf title wala cell"],"Reference toot gaya.","Jab formula ka referenced cell/column delete hota hai to #REF! aata hai."),
+    Q("=IFERROR(A1/B1,\"Check\") kya karta hai?","Error aane par \"Check\" dikhata hai",["Formula delete karta hai","Hamesha Check likhta hai","Error ko badhata hai"],"Error ka safe solution.","IFERROR error ki jagah apni value ya message dikha deta hai.")
+  ]},
+  {title:"References & Named Ranges", note:"• <b>A1</b> relative (copy par badalta hai)<br>• <b>$A$1</b> absolute (lock)<br>• <b>$A1</b> / <b>A$1</b> mixed (sirf column ya sirf row lock)<br>• <b>F4</b> dabane se reference type badalta hai<br>• <b>Named Range</b>: range ko naam do, jaise =SUM(Sales)<br>• <b>Ctrl+F3</b> Name Manager", qs:[
+    Q("$A1 kis type ka reference hai?","Mixed (column lock)",["Absolute","Relative","3D reference"],"$ sirf A ke aage hai.","$A1 mein column lock hai, row copy par badal sakti hai."),
+    Q("Formula likhte waqt F4 dabane se kya hota hai?","Reference type badalta hai ($ lagta hai)",["File save hoti hai","Cell delete hota hai","Sheet badalti hai"],"A1 → $A$1 → A$1 → $A1","F4 baar-baar dabane se relative, absolute aur mixed mein cycle hota hai."),
+    Q("Named Range ka sabse bada fayda?","Formula padhna aasaan (=SUM(Sales))",["File chhoti ho jati hai","Cell colorful hota hai","Data chhup jata hai"],"A1:A100 ki jagah naam.","Naam se formula samajhna aur maintain karna aasaan hota hai."),
+    Q("Name Manager kholne ka shortcut?","Ctrl+F3",["Ctrl+N","Alt+F3","Shift+F3"],"Function key 3 ke saath Ctrl.","Ctrl+F3 se saare defined names ki list khulti hai.")
+  ]}
+ ]},
+ {title:"Data Tools", icon:"🛠️", days:[
+  {title:"Conditional Formatting", note:"Home tab → <b>Conditional Formatting</b>.<br>• <b>Highlight Cells Rules</b> (bade, chhote, duplicate…)<br>• <b>Top/Bottom Rules</b><br>• <b>Data Bars</b> cell ke andar bar<br>• <b>Color Scales</b> rang ka gradient<br>• <b>Icon Sets</b> arrow, signal<br>• <b>New Rule → Use a formula</b> custom condition ke liye", qs:[
+    Q("Cell ki value ke hisaab se apne aap color badalne ka feature?","Conditional Formatting",["Cell Styles","Format Painter","Themes"],"Condition ke hisaab se format.","Conditional Formatting condition poori hone par format laga deta hai."),
+    Q("Cell ke andar chhoti bar dikhane wala option?","Data Bars",["Color Scales","Icon Sets","Sparklines"],"Bar = patti.","Data Bars value ke hisaab se cell mein bar bhar dete hain."),
+    Q("Conditional Formatting mein custom formula rule kis se shuru hota hai?","=",["#","@","$"],"Har formula ki tarah.","Formula hamesha = se shuru hota hai, jaise =$B2&gt;100."),
+    Q("Duplicate values highlight karne ka rasta?","Highlight Cells Rules → Duplicate Values",["Data → Sort","Insert → Table","Review → Spelling"],"Rules wale menu mein.","Home → Conditional Formatting → Highlight Cells Rules → Duplicate Values.")
+  ]},
+  {title:"Data Validation", note:"Data tab → <b>Data Validation</b>.<br>• <b>List</b> dropdown banata hai (source: Yes,No ya range)<br>• <b>Whole Number / Decimal / Date</b> limit lagate hain<br>• <b>Input Message</b> aur <b>Error Alert</b><br>• <b>Circle Invalid Data</b> galat entries dikhata hai", qs:[
+    Q("Cell mein dropdown list banane ka tarika?","Data Validation → List",["Conditional Formatting","Insert → Chart","Sort & Filter"],"Data tab mein.","Data Validation mein Allow: List chuno aur source do."),
+    Q("Data Validation ka mukhya kaam?","Galat data enter hone se rokna",["Data sort karna","Chart banana","File print karna"],"Validation = jaanch.","Ye cell mein sirf allowed values daalne deta hai."),
+    Q("Dropdown list ke source mein option kaise likhte hain?","Comma se alag: Yes,No",["Space se: Yes No","Slash se: Yes/No","Bracket mein: (Yes)(No)"],"Comma lagao.","List source mein options comma se alag likhe jate hain."),
+    Q("Pehle se bhari galat entries dhoondhne ka option?","Circle Invalid Data",["Remove Duplicates","Find Errors","Trace Dependents"],"Gol circle lagata hai.","Data Validation dropdown mein Circle Invalid Data hota hai.")
+  ]},
+  {title:"Excel Tables", note:"Data par click karke <b>Ctrl+T</b> dabao.<br>• Naya data likhne par table <b>apne aap badhti hai</b><br>• Formulas aur format auto fill ho jate hain<br>• Filter buttons apne aap lagte hain<br>• <b>Structured reference</b>: =SUM(Table1[Sales])<br>• <b>Total Row</b>: Ctrl+Shift+T<br>• Table ke saath <b>Slicer</b> bhi laga sakte hain", qs:[
+    Q("Data ko Table banane ka shortcut?","Ctrl+T",["Ctrl+B","Ctrl+L","Ctrl+Shift+T"],"T = Table.","Ctrl+T (ya Ctrl+L) se range Table ban jati hai."),
+    Q("Table ka sabse bada fayda?","Naya data jodne par table aur formulas apne aap badh jate hain",["File size kam hota hai","Data lock ho jata hai","Print tez hota hai"],"Auto expand.","Table dynamic hoti hai, formulas aur charts bhi saath badhte hain."),
+    Q("=SUM(Table1[Sales]) kis type ka reference hai?","Structured reference",["Absolute reference","3D reference","Mixed reference"],"Table ke naam aur column ke naam se.","Table ke column ko naam se refer karna structured reference hai."),
+    Q("Table mein Total Row on/off karne ka shortcut?","Ctrl+Shift+T",["Ctrl+T","Alt+T","Ctrl+Shift+L"],"Table shortcut mein Shift jodo.","Ctrl+Shift+T Total Row ko show/hide karta hai.")
+  ]},
+  {title:"Find, Flash Fill, Text to Columns", note:"• <b>Ctrl+F</b> Find, <b>Ctrl+H</b> Replace<br>• <b>Ctrl+E</b> <b>Flash Fill</b>: ek example likho, Excel pattern samajh kar baaki bhar deta hai<br>• <b>Text to Columns</b> (Data tab): ek cell ka data delimiter (comma, space) se alag columns mein todta hai<br>• <b>F5 / Ctrl+G → Special</b>: blank cells, formulas, errors select karne ke liye", qs:[
+    Q("Find and Replace ka shortcut?","Ctrl+H",["Ctrl+R","Ctrl+G","Ctrl+J"],"H = Replace wala shortcut.","Ctrl+F Find, Ctrl+H Replace kholta hai."),
+    Q("Flash Fill ka shortcut?","Ctrl+E",["Ctrl+F","Ctrl+Shift+F","Alt+E"],"E = Easy fill.","Ek-do example likhne ke baad Ctrl+E baaki pattern bhar deta hai."),
+    Q("Text to Columns kya karta hai?","Ek cell ka data alag columns mein todta hai",["Columns ko jodta hai","Data delete karta hai","Text bold karta hai"],"Delimiter se tod do.","Jaise \"Anand,Rajpoot\" ko do columns mein baant dena."),
+    Q("Sheet ke saare blank cells ek saath select karne ka tarika?","Go To Special → Blanks",["Ctrl+A","Filter","Sort"],"F5 dabao.","F5 → Special → Blanks se saare khali cells select ho jate hain.")
+  ]},
+  {title:"Freeze, Protect & Print", note:"• <b>View → Freeze Panes</b> heading row/column ko fix rakhta hai<br>• <b>Review → Protect Sheet</b> sheet ko edit hone se bachata hai<br>• <b>File → Info → Protect Workbook → Encrypt with Password</b> file par password<br>• <b>Page Layout → Print Area</b> print hone wala hissa tay karta hai<br>• <b>Ctrl+P</b> print", qs:[
+    Q("Scroll karne par heading row dikhti rahe, iske liye?","Freeze Panes",["Split Cells","Wrap Text","Hide Rows"],"Freeze = jama do.","View tab → Freeze Panes → Freeze Top Row."),
+    Q("Sheet ko edit hone se bachane ka option kis tab mein hai?","Review → Protect Sheet",["Home → Format","Data → Validation","View → Zoom"],"Review tab mein.","Protect Sheet se locked cells edit nahi hote."),
+    Q("Sirf kuch hissa print karne ke liye kya set karte hain?","Print Area",["Page Break","Freeze Pane","Slicer"],"Page Layout tab mein.","Print Area chunne par sirf wahi hissa print hota hai."),
+    Q("File ko password se lock karne ka rasta?","File → Info → Protect Workbook → Encrypt with Password",["Home → Password","Insert → Lock","Data → Protect"],"File menu ke andar.","Is tarah file kholne ke liye password lagta hai.")
+  ]}
+ ]},
+ {title:"Charts & Pivot", icon:"📈", days:[
+  {title:"Chart Basics", note:"• <b>Alt+F1</b> turant chart (sheet par), <b>F11</b> alag chart sheet<br>• <b>Column/Bar</b> tulna, <b>Line</b> trend, <b>Pie</b> hissa, <b>Scatter</b> do numbers ka rishta<br>• <b>Combo chart</b> ek mein do chart type<br>• Chart ke paas <b>+</b> button se Title, Axis, Labels jodte hain", qs:[
+    Q("Chart par Title, Labels aur Legend jodne ka button?","Chart Elements (+)",["Filter","Slicer","Sparkline"],"Chart ke bagal mein plus.","Chart ke side ka + button Chart Elements kholta hai."),
+    Q("Do numeric values ke beech rishta dikhane ke liye?","Scatter chart",["Pie chart","Funnel chart","Map chart"],"Bikhre hue points.","Scatter chart X aur Y values ke relation dikhata hai."),
+    Q("Ek hi chart mein column aur line dono dikhana ho to?","Combo chart",["Stock chart","Radar chart","Tree map"],"Combo = mishran.","Combo chart mein alag-alag series par alag chart type laga sakte hain."),
+    Q("Selected data par turant chart banane ka shortcut?","Alt+F1",["Ctrl+F1","F5","Alt+C"],"Function key 1 ke saath Alt.","Alt+F1 sheet par chart, F11 naye chart sheet par chart banata hai.")
+  ]},
+  {title:"Pivot Table Basics", note:"Insert → <b>PivotTable</b>. Fields 4 jagah daalte hain:<br>• <b>Filters</b><br>• <b>Columns</b><br>• <b>Rows</b><br>• <b>Values</b> (Sum, Count, Average…)<br><br>• Source data ko <b>Table</b> banao to pivot ko data badhne par refresh se naya data mil jata hai.<br>• <b>Alt+F5</b> pivot refresh.", qs:[
+    Q("Pivot Table mein fields kin 4 jagah daale jate hain?","Filters, Columns, Rows, Values",["Header, Footer, Body, Total","Title, Axis, Legend, Data","Input, Output, Check, Save"],"Pivot ke 4 areas.","Rows/Columns grouping karte hain, Values calculate karta hai, Filters data chhantta hai."),
+    Q("Values area mein numbers par default kya calculation hota hai?","Sum",["Count","Average","Max"],"Total.","Numbers ka default Sum hota hai, text ka Count."),
+    Q("Source data badalne ke baad Pivot ko update karne ka shortcut?","Alt+F5",["Ctrl+R","F9","Ctrl+U"],"Refresh karo.","Alt+F5 selected pivot ko refresh karta hai. Pivot apne aap update nahi hota."),
+    Q("Pivot ka source data kya banana best hai?","Excel Table",["Merged cells","Image","Text box"],"Ctrl+T.","Table banane se naya data pivot ke range mein judta rehta hai.")
+  ]},
+  {title:"Pivot Advanced", note:"• <b>Slicer</b> button wala visual filter<br>• <b>Timeline</b> date ka visual filter<br>• <b>Group</b> dates ko Month/Quarter/Year mein baantta hai<br>• <b>Calculated Field</b> pivot ke andar apna formula<br>• <b>Show Values As → % of Grand Total</b><br>• Ek slicer ko kai pivots se jodne ke liye <b>Report Connections</b>", qs:[
+    Q("Pivot ko button wale visual filter se chhantne ka tool?","Slicer",["Sparkline","Name Box","Ribbon"],"Click karo, filter ho jaye.","Slicer par click karne se pivot turant filter ho jata hai."),
+    Q("Date ke liye special visual filter?","Timeline",["Slicer","Subtotal","Scenario"],"Time ki line.","Timeline se mahine/quarter/saal ke hisaab se filter kar sakte hain."),
+    Q("Pivot mein dates ko mahine aur saal mein baantne ke liye?","Group",["Merge","Split","Wrap"],"Right-click → Group.","Group Months/Years/Quarters mein dates ko collect kar deta hai."),
+    Q("Pivot ke andar apna formula (jaise Profit = Sales - Cost) banane ka option?","Calculated Field",["Named Range","Data Table","Scenario"],"Pivot ke fields se bana field.","PivotTable Analyze → Fields, Items & Sets → Calculated Field.")
+  ]},
+  {title:"Sparklines & Dashboard", note:"• <b>Sparklines</b> cell ke andar mini chart (Line, Column, Win/Loss)<br>• Insert tab → Sparklines<br>• <b>Dashboard</b> = KPI cards + charts + slicers ek page par<br>• Dashboard ke liye pehle <b>Pivot/summary</b> banao, phir charts, phir slicers lagao<br>• Tip: Gridlines hata do (View → Gridlines)", qs:[
+    Q("Sparkline kya hota hai?","Cell ke andar mini chart",["Naya font","Ek formula error","Sheet ka naam"],"Chhota sa chart.","Sparkline ek cell mein trend dikhane wala chhota chart hota hai."),
+    Q("Sparklines ke kaunse type hote hain?","Line, Column, Win/Loss",["Pie, Donut, Radar","Map, Funnel, Stock","3D, Flat, Mini"],"Teen type.","Insert → Sparklines mein ye teen options milte hain."),
+    Q("Dashboard banane ka sahi order kaunsa hai?","Data → Pivot/summary → Charts → Slicers",["Slicers → Charts → Data","Charts → Data → Pivot","Print → Data → Charts"],"Pehle data taiyar karo.","Pehle data aur summary, phir charts, aakhir mein slicers aur design."),
+    Q("Ek Slicer ko kai Pivot Tables se jodne ka option?","Report Connections",["Merge Slicer","Link Cells","Sync Sheet"],"Slicer par right-click.","Slicer → Report Connections se multiple pivots control ho jate hain.")
+  ]}
+ ]},
+ {title:"Advanced Functions", icon:"🚀", days:[
+  {title:"IFS, SWITCH, CHOOSE", note:"• <b>=IFS(cond1, result1, cond2, result2, …)</b> nested IF ka saaf roop<br>• <b>=SWITCH(value, match1, result1, match2, result2, default)</b> exact match<br>• <b>=CHOOSE(index, a, b, c)</b> number se option chunta hai<br>• Nested IF Excel 2007+ mein <b>64 levels</b> tak chal sakta hai", qs:[
+    Q("Bina nested IF ke multiple conditions check karne ka function?","IFS",["IFMANY","ALLIF","MULTIIF"],"IF + S.","IFS alag-alag conditions aur results ki jodi leta hai."),
+    Q("=CHOOSE(2,\"Red\",\"Green\",\"Blue\") ka answer?","Green",["Red","Blue","2"],"Dusra option.","CHOOSE index number ke hisaab se list se value chunta hai."),
+    Q("SWITCH function kis tarah ka comparison karta hai?","Ek value ko kai exact values se match karta hai",["Greater than check karta hai","Sirf numbers jodta hai","Text kaatta hai"],"Switch = badalna / chunna.","SWITCH(value, match1, result1, ..., default) exact match par chalta hai."),
+    Q("Nested IF Excel 2007 ke baad kitne levels tak chalta hai?","64",["7","15","255"],"Purane version mein 7 tha.","Excel 2007 se nested IF ki limit 64 levels hai.")
+  ]},
+  {title:"Dynamic Arrays (FILTER, SORT, UNIQUE)", note:"Naye Excel (365 / 2021) ke functions jo <b>spill</b> karte hain (ek formula, kai cells):<br>• <b>=UNIQUE(range)</b> repeat hataye bina list<br>• <b>=SORT(range)</b> order mein<br>• <b>=FILTER(array, condition)</b> condition wali rows<br>• <b>=SEQUENCE(5)</b> 1 se 5<br>Spill range ko <b>A1#</b> likhkar refer kar sakte hain.", qs:[
+    Q("Repeat hui values hata kar unique list banane ka function?","UNIQUE",["DISTINCT","SINGLE","NODUP"],"Unique = alag-alag.","=UNIQUE(A2:A100) sirf alag-alag values deta hai."),
+    Q("Condition wali rows nikalne ka function?","FILTER",["FIND","SELECT","PICK"],"Chhanna.","=FILTER(A2:B10, B2:B10&gt;50) 50 se bade wali rows deta hai."),
+    Q("\"Spill\" ka matlab kya hai?","Ek formula ka result kai cells mein phail jana",["Cell delete ho jana","Sheet crash hona","File lock hona"],"Spill = chhalakna.","Dynamic array formula ka result neeche/side ke cells mein apne aap phail jata hai."),
+    Q("=SEQUENCE(5) ka result?","1, 2, 3, 4, 5",["5","0 se 5","5, 4, 3, 2, 1"],"Kram se ginti.","SEQUENCE(5) 1 se 5 tak numbers ki list banata hai.")
+  ]},
+  {title:"Statistical Functions", note:"• <b>MEDIAN</b> beech ki value<br>• <b>MODE</b> sabse zyada repeat hone wali value<br>• <b>LARGE(range, k)</b> k-th sabse bada, <b>SMALL(range, k)</b> k-th sabse chhota<br>• <b>RANK.EQ(value, range)</b> rank<br>• <b>STDEV</b> data kitna failaa hua hai<br>• <b>CORREL</b> do series ka rishta", qs:[
+    Q("A1:A5 = 3,1,9,5,7. =MEDIAN(A1:A5) ka answer?","5",["9","1","25"],"Sort karke beech wala number.","Sorted: 1,3,5,7,9. Beech ki value 5 hai."),
+    Q("Kisi list mein sabse zyada baar aane wali value nikalne ka function?","MODE",["MEDIAN","LARGE","COUNT"],"Mode = sabse common.","MODE sabse frequent value deta hai."),
+    Q("=LARGE(A1:A10,2) kya deta hai?","Doosra sabse bada number",["Sabse bada number","Dusra sabse chhota","2 se bada number"],"k = 2.","LARGE(range, k) k-th sabse bada number deta hai."),
+    Q("Marks ke hisaab se rank nikalne ka function?","RANK.EQ",["ORDER","POSITION","TOP"],"Rank ke saath EQ.","=RANK.EQ(B2,$B$2:$B$50) rank deta hai.")
+  ]},
+  {title:"Financial Functions", note:"• <b>=PMT(rate, nper, pv)</b> EMI<br>• <b>=FV(rate, nper, pmt, pv)</b> future value<br>• <b>=PV</b> present value<br>• <b>=NPV, =IRR</b> investment ka analysis<br>• <b>=RATE</b> byaaj dar<br><br>Dhyan: monthly EMI ke liye <b>rate/12</b> aur <b>nper = saal × 12</b>. PMT ka result <b>negative</b> aata hai kyunki ye paisa bahar jaana hai.", qs:[
+    Q("Loan ki EMI nikalne ka function?","PMT",["EMI","LOAN","PAY"],"Payment.","=PMT(rate/12, saal*12, loan) monthly EMI deta hai."),
+    Q("Future mein paise ki value nikalne ka function?","FV",["PV","IRR","NPV"],"Future Value.","FV regular jama paise ki bhavishya mein value batata hai."),
+    Q("Investment ka return rate (IRR) nikalne ka function?","IRR",["PMT","RATE1","FVR"],"Internal Rate of Return.","IRR cash flows se return percent deta hai."),
+    Q("PMT ka result negative kyun aata hai?","Kyunki wo paisa bahar jaane (outflow) ko dikhata hai",["Formula galat hota hai","Rate negative hota hai","Excel ki galti hai"],"Sign convention.","Excel mein jo paisa dete hain wo negative aur jo milta hai wo positive hota hai.")
+  ]},
+  {title:"Reference Functions", note:"• <b>=INDIRECT(\"A1\")</b> text ko reference banata hai<br>• <b>=OFFSET(ref, rows, cols)</b> kisi cell se aage-peeche ka cell<br>• <b>=ROW()</b>, <b>=COLUMN()</b> position<br>• <b>=TRANSPOSE(range)</b> rows ko columns mein badalta hai<br>• <b>Volatile functions</b> (NOW, RAND, OFFSET, INDIRECT) har badlav par dobara calculate hote hain, isliye bade data mein file dheemi kar sakte hain.", qs:[
+    Q("Text ko cell reference banane wala function?","INDIRECT",["OFFSET","CHOOSE","ADDRESS"],"Indirect = seedha nahi.","=INDIRECT(\"A1\") A1 cell ki value deta hai."),
+    Q("Rows ko columns mein (aur ulta) badalne wala function?","TRANSPOSE",["SWAP","FLIP","ROTATE"],"Transpose.","TRANSPOSE data ka layout ghuma deta hai."),
+    Q("=ROW() kya deta hai?","Current cell ka row number",["Total rows","Column letter","Sheet number"],"Row = padi line.","=ROW(C5) ka answer 5 hota hai."),
+    Q("Kaun sa function volatile hai (har badlav par dobara calculate hota hai)?","OFFSET",["SUM","LEFT","MAX"],"Ye reference ko khud badalta hai.","OFFSET, INDIRECT, NOW, TODAY, RAND volatile hote hain.")
+  ]},
+  {title:"LET, LAMBDA, TEXT", note:"• <b>=LET(naam, value, calculation)</b> formula ke andar variable banata hai<br>• <b>=LAMBDA(x, x*2)</b> apna custom function banata hai (Name Manager mein naam do)<br>• Purane Excel mein <b>array formula</b> ke liye <b>Ctrl+Shift+Enter</b> dabate the<br>• <b>=TEXT(value, format)</b> number/date ko text format mein badalta hai, jaise =TEXT(TODAY(),\"dd-mm-yyyy\")", qs:[
+    Q("LET function kis kaam ka hai?","Formula ke andar variable (naam) banane ka",["Cell lock karne ka","Data delete karne ka","Chart banane ka"],"Let x = ...","LET formula ko chhota aur tez banata hai kyunki value baar-baar nahi likhni padti."),
+    Q("Khud ka custom function banane wala function?","LAMBDA",["LET","MAKE","DEFINE"],"Lambda.","LAMBDA se bina VBA ke apna function bana sakte hain."),
+    Q("Purane Excel mein array formula confirm karne ka shortcut?","Ctrl+Shift+Enter",["Ctrl+Enter","Alt+Enter","Shift+Enter"],"3 keys.","Array formula {…} ke saath dikhta tha. Naye Excel mein sirf Enter kaafi hai."),
+    Q("=TEXT(TODAY(),\"dd-mm-yyyy\") kya karta hai?","Aaj ki date ko dd-mm-yyyy text format mein dikhata hai",["Date delete karta hai","Date ko number banata hai","Kal ki date deta hai"],"TEXT format badalta hai.","TEXT number ya date ko diye gaye format ke text mein badal deta hai.")
+  ]}
+ ]},
+ {title:"Analysis & Automation", icon:"🤖", days:[
+  {title:"What-If Analysis", note:"Data tab → <b>What-If Analysis</b>:<br>• <b>Goal Seek</b>: target result ke liye input value nikalta hai (ek variable)<br>• <b>Scenario Manager</b>: alag-alag scenarios (Best/Worst) save karta hai<br>• <b>Data Table</b>: ek ya do inputs badalkar kai results table mein dikhata hai<br>• <b>Solver</b> (add-in): constraints ke saath maximize/minimize karta hai", qs:[
+    Q("Goal Seek kya karta hai?","Target result ke liye zaroori input value dhoondhta hai",["Data sort karta hai","Chart banata hai","Duplicate hatata hai"],"Goal = lakshya.","Jaise 50,000 profit ke liye kitni sale chahiye, ye nikaal deta hai."),
+    Q("Best/Worst case jaise alag scenarios save karne ka tool?","Scenario Manager",["Goal Seek","Slicer","Solver"],"Scenario = paristhiti.","Scenario Manager alag input sets save karke unke results compare karne deta hai."),
+    Q("Kai constraints ke saath maximum/minimum nikalne ka add-in?","Solver",["Goal Seek","Power Pivot","Macro"],"Solve = hal karna.","Solver optimization problems solve karta hai."),
+    Q("What-If Analysis kis tab mein hota hai?","Data",["Home","Insert","Review"],"Forecast group mein.","Data → Forecast → What-If Analysis.")
+  ]},
+  {title:"Power Query", note:"Data → <b>Get &amp; Transform</b> (Power Query) data laane aur saaf karne ka tool.<br>• Excel, CSV, web, database sab se data<br>• <b>Applied Steps</b> har kaam record hota hai, ek click mein <b>Refresh</b><br>• <b>Append</b> = rows neeche jodna<br>• <b>Merge</b> = common column se tables jodna (lookup jaisa)<br>• Language: <b>M</b>", qs:[
+    Q("Power Query ka mukhya kaam?","Data import karna aur clean karna",["Chart banana","Print karna","Font badalna"],"Get & Transform.","Power Query alag-alag source se data laakar saaf karta hai."),
+    Q("Power Query mein Append aur Merge mein fark?","Append rows jodta hai, Merge common column se tables milata hai",["Dono ek jaise hain","Append columns jodta hai","Merge data delete karta hai"],"Append = neeche jodna.","Append tables ko upar-neeche jodta hai, Merge VLOOKUP jaisa join karta hai."),
+    Q("Power Query ke kiye gaye saare kaam kahan record hote hain?","Applied Steps",["Name Box","Status Bar","Sheet Tab"],"Steps ki list.","Applied Steps ek click mein refresh karne ki suvidha dete hain."),
+    Q("Power Query ki formula language ka naam?","M",["DAX","VBA","SQL"],"Ek akshar.","Power Query ki language M hai. DAX Power Pivot ki hai.")
+  ]},
+  {title:"Power Pivot & DAX", note:"• <b>Power Pivot / Data Model</b> mein kai tables ko <b>Relationships</b> se jod sakte hain<br>• Sheet ki limit 10,48,576 rows hai, Data Model usse bhi bada data sambhal leta hai<br>• <b>DAX</b> = <b>Data Analysis Expressions</b><br>• <b>Measure</b> = pivot mein dynamically calculate hone wala value, jaise Total Sales = SUM(Sales[Amount])", qs:[
+    Q("DAX ka poora naam?","Data Analysis Expressions",["Digital Analysis Xcel","Data Access Xpert","Direct Array Expression"],"Data ... Expressions.","DAX Power Pivot ki formula language hai."),
+    Q("Data Model mein alag tables ko jodne ke liye kya banate hain?","Relationships",["Macros","Slicers","Tables of contents"],"Rishte.","Relationships se kai tables ek pivot mein saath kaam karte hain."),
+    Q("Power Pivot ka fayda?","Sheet ki row limit se bhi bada data handle karta hai",["File ko chhota rang deta hai","Spelling theek karta hai","Print tez karta hai"],"Bada data.","Data Model compress karke millions rows ka data sambhal leta hai."),
+    Q("Excel sheet mein maximum kitni rows hoti hain?","10,48,576",["65,536","1,00,000","1,00,00,000"],"Lagbhag 10 lakh.","Excel 2007 ke baad ek sheet mein 1,048,576 rows hoti hain.")
+  ]},
+  {title:"Macros & VBA", note:"• <b>Macro</b> = kaamon ka record, ek click mein dobara chalta hai<br>• <b>View → Macros → Record Macro</b> (ya Developer tab)<br>• Macro wali file ka format <b>.xlsm</b><br>• <b>Alt+F11</b> VBA Editor<br>• <b>Alt+F8</b> macros ki list<br>• VBA code <b>Sub NaamMacro() … End Sub</b> mein likha hota hai", qs:[
+    Q("VBA Editor kholne ka shortcut?","Alt+F11",["Alt+F8","Ctrl+F11","Alt+V"],"Alt ke saath 11.","Alt+F11 se Visual Basic Editor khulta hai."),
+    Q("Macro wali Excel file kis extension se save hoti hai?","*.xlsm",["*.xlsx","*.csv","*.pdf"],"M = Macro.","Normal .xlsx mein macro save nahi hota, .xlsm chahiye."),
+    Q("VBA macro kis keyword se shuru hota hai?","Sub",["Start","Macro","Run"],"Subroutine.","Macro Sub NaamMacro() se shuru hokar End Sub par khatam hota hai."),
+    Q("Macro Recorder kya karta hai?","Aapke kiye gaye steps record karta hai",["Data delete karta hai","File ko compress karta hai","Chart banata hai"],"Record = ristaar.","Recorder aapke clicks aur typing ko VBA code mein badal deta hai.")
+  ]}
+ ]},
+ {title:"Pro Skills", icon:"👑", days:[
+  {title:"Advanced Shortcuts", note:"• <b>Ctrl+Arrow</b> data ke kinare tak jao<br>• <b>Ctrl+Shift+Arrow</b> select karo<br>• <b>Ctrl+;</b> aaj ki date, <b>Ctrl+Shift+;</b> abhi ka time<br>• <b>Alt+Enter</b> cell ke andar nayi line<br>• <b>Ctrl+1</b> Format Cells<br>• <b>Ctrl+Space</b> poora column, <b>Shift+Space</b> poori row<br>• <b>Ctrl+Home</b> A1 par<br>• <b>Alt+=</b> AutoSum", qs:[
+    Q("Cell mein aaj ki date daalne ka shortcut?","Ctrl+;",["Ctrl+D","Ctrl+T","Alt+D"],"Semicolon.","Ctrl+; static date daalta hai (badalti nahi), TODAY() badalti rehti hai."),
+    Q("Ek hi cell ke andar nayi line likhne ka shortcut?","Alt+Enter",["Ctrl+Enter","Shift+Enter","Tab"],"Alt ke saath Enter.","Alt+Enter se cell ke andar line break banta hai."),
+    Q("Format Cells ka shortcut?","Ctrl+1",["Ctrl+F","Ctrl+F1","Alt+1"],"Number 1.","Ctrl+1 se Format Cells dialog khulta hai."),
+    Q("Poora column select karne ka shortcut?","Ctrl+Space",["Shift+Space","Ctrl+C","Alt+Space"],"Column = Ctrl.","Ctrl+Space column aur Shift+Space row select karta hai.")
+  ]},
+  {title:"Formula Auditing", note:"Formulas tab → <b>Formula Auditing</b>:<br>• <b>Trace Precedents</b> formula kin cells par nirbhar hai<br>• <b>Trace Dependents</b> kaun se cells is par nirbhar hain<br>• <b>Evaluate Formula</b> step-by-step chalakar dikhata hai<br>• <b>Show Formulas</b> shortcut <b>Ctrl+`</b><br>• <b>Watch Window</b> door ke cells ki value dekhne ke liye<br>• <b>Circular reference</b>: formula khud ko hi refer kare", qs:[
+    Q("Sheet par saare formulas ek saath dekhne ka shortcut?","Ctrl+` (backtick)",["Ctrl+F","Ctrl+Shift+F","Alt+F"],"Esc ke neeche wali key.","Ctrl+` Show Formulas ko on/off karta hai."),
+    Q("Formula kin cells par nirbhar hai, ye dikhane wala tool?","Trace Precedents",["Trace Dependents","Watch Window","Spell Check"],"Precedent = pehle aane wale.","Trace Precedents arrows se input cells dikhata hai."),
+    Q("Formula ko step-by-step chalakar samajhne ka tool?","Evaluate Formula",["Show Formulas","Error Checking","Goal Seek"],"Evaluate = jaanchna.","Evaluate Formula har step ka result dikhata hai."),
+    Q("Circular reference kya hai?","Formula khud apne cell ko refer kare",["Do sheets ka link","Galat sheet ka naam","Duplicate formula"],"Chakkar.","Jaise A1 mein =A1+1. Excel isse warning deta hai.")
+  ]},
+  {title:"Collaboration & Security", note:"• <b>Share / Co-authoring</b>: OneDrive ya SharePoint par kai log ek saath edit karte hain<br>• <b>Comments</b> (threaded baatcheet) aur <b>Notes</b> (simple yaad-dihani)<br>• <b>Version History</b> purane version wapas laata hai<br>• <b>Protect Workbook</b> / <b>Encrypt with Password</b><br>• <b>Lock cells</b>: Format Cells → Protection → Locked, phir Protect Sheet", qs:[
+    Q("Kai log ek hi file ek saath edit karen, ise kya kehte hain?","Co-authoring",["Merging","Linking","Encrypting"],"Saath mein likhna.","Co-authoring ke liye file OneDrive/SharePoint par honi chahiye."),
+    Q("Comments aur Notes mein mukhya fark?","Comments mein baatcheet (reply) ho sakti hai, Notes simple hote hain",["Dono bilkul same","Notes mein reply hota hai","Comments dikhte nahi"],"Threaded.","Comments mein thread jaisa reply hota hai, Notes sirf ek yaad-dihani hai."),
+    Q("Purani saved copy wapas laane ke liye?","Version History",["Undo Redo","Find","Thesaurus"],"File menu ya title bar mein.","Version History se pehle ke saved versions khol sakte hain."),
+    Q("Kuch cells ko lock karne ke liye pehle kya zaroori hai?","Sheet ko Protect karna",["File ko print karna","Slicer lagana","Macro chalana"],"Lock tabhi kaam karta hai.","Cells by default Locked hote hain, lekin asar tabhi hota hai jab sheet protect ho.")
+  ]},
+  {title:"Best Practices & Speed", note:"• Ek column mein ek hi type ka data<br>• Data tables mein <b>merged cells</b> mat use karo (sort/filter ki dikkat)<br>• Source data ko <b>Table</b> banao<br>• Bade formulas ko <b>Named Range</b> ya <b>LET</b> se saaf rakho<br>• <b>Volatile functions</b> kam rakho<br>• Bahut dheemi file ke liye <b>Manual Calculation</b> (Formulas → Calculation Options), recalculation <b>F9</b><br>• Hardcode ki jagah cell reference use karo", qs:[
+    Q("Data table mein merged cells kyun avoid karne chahiye?","Sort aur filter mein dikkat aati hai",["Color nahi chadhta","Print nahi hota","File save nahi hoti"],"Merge se structure bigadta hai.","Merged cells ki wajah se sort, filter aur pivot theek se kaam nahi karte."),
+    Q("Manual calculation mode mein formulas dobara calculate karne ki key?","F9",["F2","F5","F12"],"Calculate now.","F9 sab formulas ko dobara calculate karta hai."),
+    Q("Kaun sa function volatile hai?","RAND",["SUM","LEFT","INDEX"],"Har badlav par naya number.","RAND() har recalculation par naya number deta hai."),
+    Q("Formula mein number likhne ki jagah cell reference kyun behtar hai?","Value badalne par formula khud update ho jata hai",["Excel tez ho jata hai","Color badal jata hai","Print saaf aata hai"],"Hardcode mat karo.","Reference use karne se ek jagah badalne par saare results badal jate hain.")
+  ]}
+ ]}
+];
+
+/* =====================================================
+   ENGINE (iske neeche ka code badalne ki zaroorat nahi)
+   ===================================================== */
+const DAYS = [], ALLQ = [];
+(function(){ let n = 0;
+  SECTIONS.forEach((s,si)=>{ s.days.forEach((d,di)=>{ n++; d.n=n; d.sec=si; d.qs.forEach((q,qi)=>{ q.id="d"+n+"q"+qi; ALLQ.push(q); }); DAYS.push(d); }); });
+})();
+const QMAP = {}; ALLQ.forEach(q=>QMAP[q.id]=q);
+const XPQ = {day:10, boss:10, mistakes:10, daily:10, revision:5, timer:5};
+
+const $ = s => document.querySelector(s);
+let S = load(), view="home", quiz=null, curDay=null, OPEN={}, certIdx=null, lvMode="path";
+
+function defaults(){ return {name:"", xp:0, streak:0, last:"", days:{}, boss:{}, mist:[], sound:true, voice:false, map:"path", daily:"", best:0}; }
+function load(){
+  let d = defaults();
+  try{ Object.assign(d, JSON.parse(localStorage.getItem(STORE_KEY)||"{}")); }catch(e){}
+  return d;
+}
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(S)); }catch(e){} }
+function dayStr(dt){ return dt.getFullYear()+"-"+(dt.getMonth()+1)+"-"+dt.getDate(); }
+function today(){ return dayStr(new Date()); }
+function touchStreak(){
+  const t = new Date(), td = dayStr(t);
+  if(S.last === td) return;
+  S.streak = (S.last === dayStr(new Date(t.getTime()-86400000))) ? S.streak+1 : 1;
+  S.last = td; save();
+}
+function rank(){
+  let cur = RANKS[0], next = null;
+  for(let i=0;i<RANKS.length;i++){ if(S.xp >= RANKS[i][0]){ cur = RANKS[i]; next = RANKS[i+1]||null; } }
+  return {cur, next};
+}
+let AC=null;
+function ac(){
+  try{
+    if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended") AC.resume();
+  }catch(e){}
+  return AC;
+}
+function tone(f,t0,d,type,vol){
+  const c = ac(); if(!c) return;
+  try{
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime+t0;
+    o.type = type||"sine"; o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol||.25,t+.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t+d+.05);
+  }catch(e){}
+}
+/* sahi jawab: khushi wali upar chadhti dhun | galat jawab: neeche girti buzz + vibration */
+function beep(ok){
+  if(!S.sound) return;
+  if(ok){
+    tone(523,0,.14,"triangle",.30); tone(659,.11,.14,"triangle",.30);
+    tone(784,.22,.14,"triangle",.30); tone(1047,.33,.35,"triangle",.30);
+  } else {
+    tone(260,0,.18,"sawtooth",.20); tone(180,.15,.18,"sawtooth",.20); tone(110,.30,.40,"sawtooth",.22);
+    try{ if(navigator.vibrate) navigator.vibrate([120,60,120]); }catch(e){}
+  }
+}
+/* quiz khatam: jeet ki dhun ya halki dhun */
+function fanfare(win){
+  if(!S.sound) return;
+  if(win){
+    [523,659,784,659,784,1047].forEach((f,i)=>tone(f,i*.13,.22,"triangle",.30));
+    tone(1319,.8,.5,"triangle",.30);
+  } else { tone(392,0,.25,"triangle",.25); tone(330,.22,.25,"triangle",.25); tone(262,.44,.45,"triangle",.25); }
+}
+["click","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{ac();},{once:true,passive:true}));
+function speak(t){
+  if(!S.voice || !window.speechSynthesis) return;
+  try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang="en-IN"; speechSynthesis.speak(u); }catch(e){}
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function prep(q){ return {id:q.id, q:q.q, hint:q.hint, exp:q.exp, o:shuffle([{t:q.right,ok:true}].concat(q.wrongs.map(t=>({t,ok:false}))))}; }
+function starTxt(n){ return "★".repeat(n)+"☆".repeat(3-n); }
+function totalStars(){ return Object.values(S.days).reduce((a,b)=>a+b,0); }
+function sd(n){ return S.days[n]||0; }
+
+/* unlock logic */
+function dayUnlocked(d){
+  const sec = SECTIONS[d.sec], idx = sec.days.indexOf(d);
+  if(idx>0) return sd(sec.days[idx-1].n) >= 1;
+  return d.sec===0 || !!S.boss[d.sec-1];
+}
+function bossUnlocked(si){ return SECTIONS[si].days.every(d=>sd(d.n)>=1); }
+function nextTarget(){
+  for(let si=0; si<SECTIONS.length; si++){
+    for(const d of SECTIONS[si].days){ if(sd(d.n)<1) return dayUnlocked(d) ? {t:"day",d} : null; }
+    if(!S.boss[si]) return {t:"boss",si};
+  }
+  return null;
+}
+function certCount(){ return Object.keys(S.boss).filter(k=>S.boss[k]).length; }
+
+/* navigation */
+function go(v){
+  if(quiz && quiz.iv) clearInterval(quiz.iv);
+  view = v; quiz = null;
+  try{ speechSynthesis.cancel(); }catch(e){}
+  render(); window.scrollTo(0,0);
+}
+function render(){
+  const a = $("#app");
+  const hideNav = !S.name || view==="quiz" || view==="result" || view==="lesson";
+  $("#nav").style.display = hideNav ? "none" : "flex";
+  $("#nHome").className = (view==="levels") ? "" : "on";
+  $("#nLev").className  = (view==="levels") ? "on" : "";
+  if(!S.name){ a.innerHTML = welcome(); return; }
+  const V = {home, levels, lesson:lessonView, quiz:quizView, result:resultView, lessons, certs, cert:certView};
+  a.innerHTML = (V[view]||home)();
+  if(view==="levels") levelsBody();
+}
+
+/* ---------- in-page dialogs ---------- */
+let _mcb = null;
+function showModal(msg, inputDef, cb, info){
+  _mcb = cb;
+  const m = document.getElementById("modal");
+  m.innerHTML = `<div class="mbox"><div class="mt">${msg}</div>`
+    + (inputDef!==null ? `<input type="text" id="mi" maxlength="30">` : "")
+    + `<div class="row">` + (info ? "" : `<button class="btn" onclick="closeModal(false)">Nahi</button>`)
+    + `<button class="btn main" style="font-size:16px;padding:12px" onclick="closeModal(true)">${info?"Theek hai":"Haan"}</button></div></div>`;
+  m.style.display = "flex";
+  if(inputDef!==null){ const i = document.getElementById("mi"); i.value = inputDef; setTimeout(()=>{ try{ i.focus(); }catch(e){} },50); }
+}
+function closeModal(ok){
+  const m = document.getElementById("modal"), i = document.getElementById("mi");
+  const v = i ? i.value : null, cb = _mcb;
+  _mcb = null; m.style.display = "none"; m.innerHTML = "";
+  if(ok && cb) cb(v);
+}
+function askConfirm(msg, yes){ showModal(msg, null, yes, false); }
+function askPrompt(msg, def, yes){ showModal(msg, def, yes, false); }
+function askInfo(msg){ showModal(msg, null, null, true); }
+
+/* ---------- welcome ---------- */
+function welcome(){
+  return `<h1>${APP_TITLE}</h1><p class="sub">${SUBTITLE}</p><div class="by">✍️ Made by ${AUTHOR}</div>
+  <div class="card"><b>Aapka naam kya hai?</b>
+  <input type="text" id="nm" placeholder="Apna naam likho" maxlength="30">
+  <button class="btn main" onclick="start()">Shuru karein 🚀</button></div>`;
+}
+function start(){ const v = $("#nm").value.trim(); if(!v) return; S.name=v; touchStreak(); save(); go("home"); }
+function changeName(){ askPrompt("Naya naam:", S.name, v=>{ v=(v||"").trim(); if(v){ S.name=v; save(); render(); } }); }
+function resetAll(){ askConfirm("Saara progress delete ho jayega. Pakka?", ()=>{ try{ localStorage.removeItem(STORE_KEY); }catch(e){} S = defaults(); OPEN = {}; quiz = null; save(); view = "home"; render(); window.scrollTo(0,0); }); }
+
+/* ---------- home ---------- */
+function home(){
+  const r = rank();
+  const pct = r.next ? Math.round(((S.xp-r.cur[0])/(r.next[0]-r.cur[0]))*100) : 100;
+  const dailyDone = S.daily === today();
+  const nt = nextTarget();
+  let cont = "";
+  if(nt && nt.t==="day") cont = `<button class="btn main" onclick="openDay(${nt.d.n})"><small style="display:block;font-weight:400;font-size:14px">▶ Continue where you left off</small>Day ${nt.d.n} · ${nt.d.title}</button>`;
+  else if(nt && nt.t==="boss") cont = `<button class="btn main" onclick="startBoss(${nt.si})"><small style="display:block;font-weight:400;font-size:14px">👹 Agla step</small>Boss Challenge · ${SECTIONS[nt.si].title}</button>`;
+  else cont = `<button class="btn main" onclick="startRevision()">🎓 Sab complete! Quick Revision karein</button>`;
+  const doneDays = DAYS.filter(d=>sd(d.n)>=1).length;
+  let promos = PROMOS.map(p => p.type==="sponsor"
+    ? `<div class="card spons"><span class="tag">SPONSORED</span><h3 style="margin:10px 0 4px">${p.title}</h3><div class="hint">${p.text}</div><a class="go" href="${p.link}">${p.btn}</a></div>`
+    : `<div class="card promo"><span class="tag">${p.tag}</span><h3 style="margin:10px 0 4px">${p.title}</h3><div class="hint">${p.text}</div><a class="go" style="background:#28a745" href="${p.link}">${p.btn}</a></div>`).join("");
+  return `<h1>${APP_TITLE}</h1><p class="sub">${SUBTITLE}</p><div class="by">✍️ Made by ${AUTHOR}</div>
+  <div class="top"><span>👤 ${S.name}</span><button class="btn" style="width:auto;padding:8px 14px" onclick="changeName()">🔄 Student badlo</button></div>
+  <div class="row">
+    <div class="card stat">🔥 ${S.streak}<small>day streak</small></div>
+    <div class="card stat">⭐ ${totalStars()}<small>stars</small></div>
+    <div class="card stat">✨ ${S.xp}<small>XP</small></div>
+    <div class="card stat" style="font-size:15px">🏅<small style="font-size:14px;color:var(--ink);font-weight:700">${r.cur[1]}</small></div>
+  </div>
+  <div class="bar" style="margin:0 0 6px"><i style="width:${pct}%"></i></div>
+  <div class="hint">${r.next ? (r.next[0]-S.xp)+" XP to 🏅 "+r.next[1] : "Max rank! 🎉"}</div>
+  <div class="row">
+    <button class="btn" onclick="S.sound=!S.sound;save();render();beep(true)">🔊 Sound: ${S.sound?"ON":"OFF"}</button>
+    <button class="btn" onclick="S.voice=!S.voice;save();render()">🗣️ Voice: ${S.voice?"ON":"OFF"}</button>
+    <button class="btn" onclick="S.map=S.map==='path'?'list':'path';save();render()">🗺️ Map: ${S.map==="path"?"Path":"List"}</button>
+  </div>
+  ${cont}
+  <p class="hint center" style="margin:6px 0">${doneDays}/${DAYS.length} days complete</p>
+  <div class="row">
+    <button class="btn" ${dailyDone?"disabled":""} onclick="startDaily()">🎯 Daily Challenge<br>${dailyDone?"✅ Aaj ka ho gaya":"+30 XP"}</button>
+    <button class="btn" onclick="startTimer()">⏱ Timer Round<br><small style="font-weight:400">Best: ${S.best}</small></button>
+  </div>
+  <button class="btn main" onclick="go('lessons')">📖 Lessons (${DAYS.length} topics)</button>
+  <div class="row">
+    <button class="btn" onclick="startMistakes()">📓 Mistakes (${S.mist.length})</button>
+    <button class="btn" onclick="startRevision()">🔁 Quick Revision</button>
+    <button class="btn" onclick="go('certs')">🎓 Certificates (${certCount()})</button>
+  </div>
+  ${promos}
+  <button class="btn" style="margin-top:26px;color:var(--red)" onclick="resetAll()">Progress reset karein</button>`;
+}
+
+/* ---------- lessons ---------- */
+function lessons(){
+  let h = `<div class="top"><button onclick="go('home')">←</button><span>Lessons</span><span></span></div><h1>📖 Lessons</h1><p class="sub">Quiz se pehle yahan padh lo.</p>`;
+  SECTIONS.forEach(s=>{
+    h += `<h2>${s.icon} ${s.title}</h2>`;
+    s.days.forEach(d=>{ h += `<div class="card" style="margin:8px 0"><b>Day ${d.n} · ${d.title}</b><div class="note" style="margin-top:8px">${d.note}</div></div>`; });
+  });
+  return h;
+}
+
+/* ---------- levels ---------- */
+function levels(){
+  return `<h1>Levels</h1><p class="sub">Day mein 50% sahi karo to agla khulega. Boss ke liye 70% chahiye.</p>
+  <input type="text" id="jump" placeholder="🔎 Jump to: Day 7, SUM, Filter…" oninput="levelsBody()" style="margin-top:0">
+  <div id="lv"></div>`;
+}
+function dayNode(d, i){
+  const st = sd(d.n), open = dayUnlocked(d);
+  const offs = [0,70,120,70,0,-0];
+  const pad = S.map==="path" ? [10,90,150,90,10][i%5] : 0;
+  const cls = st>=1 ? "done" : (open ? "" : "lock");
+  const lab = st>=1 ? "✓" : (open ? d.n : "🔒");
+  return `<div class="node" style="padding-left:${pad}px">
+    <button class="dot ${cls}" ${open?`onclick="openDay(${d.n})"`:"disabled"}>${lab}</button>
+    <div><div class="t">${d.title}</div><div class="s">Day ${d.n}</div><div class="stars">${starTxt(st)}</div></div></div>`;
+}
+function levelsBody(){
+  const box = $("#lv"); if(!box) return;
+  const el = $("#jump"), term = el ? el.value.trim().toLowerCase() : "";
+  let h = "";
+  if(term){
+    const m = DAYS.filter(d=>("day "+d.n).includes(term) || String(d.n)===term || d.title.toLowerCase().includes(term) || d.note.toLowerCase().includes(term));
+    h = m.length ? `<div class="list">`+m.map(d=>{ const op=dayUnlocked(d); return `<div class="card" ${op?`onclick="openDay(${d.n})"`:""}><span><b>Day ${d.n}</b> · ${d.title}</span><span>${op?starTxt(sd(d.n)):"🔒"}</span></div>`; }).join("")+`</div>` : `<p class="hint">Kuch nahi mila.</p>`;
+    box.innerHTML = h; return;
+  }
+  const nt = nextTarget();
+  SECTIONS.forEach((s,si)=>{
+    const done = s.days.filter(d=>sd(d.n)>=1).length;
+    const isCur = nt && ((nt.t==="day" && nt.d.sec===si) || (nt.t==="boss" && nt.si===si));
+    const open = (OPEN[si]!==undefined) ? OPEN[si] : isCur;
+    h += `<div class="card sec" onclick="OPEN[${si}]=${!open};levelsBody()"><span>${s.icon} ${s.title} · Day ${s.days[0].n}–${s.days[s.days.length-1].n}</span><span>${done}/${s.days.length} ${open?"▲":"▼"}</span></div>`;
+    if(open){
+      h += `<div class="${S.map==="path"?"path":"list"}">`;
+      if(S.map==="path"){
+        s.days.forEach((d,i)=>{ h += dayNode(d,i); });
+        const bu = bossUnlocked(si), bd = !!S.boss[si];
+        h += `<div class="node" style="padding-left:${[10,90,150,90,10][s.days.length%5]}px"><button class="dot boss ${bd?"done":(bu?"":"lock")}" ${bu?`onclick="startBoss(${si})"`:"disabled"}>${bd?"✓":(bu?"👹":"🔒")}</button><div><div class="t">Boss Challenge</div><div class="s">10 mixed questions · 70% to pass</div></div></div>`;
+      } else {
+        s.days.forEach(d=>{ const op=dayUnlocked(d); h += `<div class="card" ${op?`onclick="openDay(${d.n})"`:""}><span><b>Day ${d.n}</b> · ${d.title}</span><span>${op?starTxt(sd(d.n)):"🔒"}</span></div>`; });
+        const bu = bossUnlocked(si), bd = !!S.boss[si];
+        h += `<div class="card" ${bu?`onclick="startBoss(${si})"`:""}><span>👹 <b>Boss Challenge</b> · 70% to pass</span><span>${bd?"✅":(bu?"▶":"🔒")}</span></div>`;
+      }
+      h += `</div>`;
+    }
+  });
+  box.innerHTML = h;
+}
+
+/* ---------- lesson page before day quiz ---------- */
+function openDay(n){ curDay = DAYS[n-1]; view="lesson"; render(); window.scrollTo(0,0); }
+function lessonView(){
+  const d = curDay;
+  return `<div class="top"><button onclick="go('levels')">←</button><span>Day ${d.n}</span><span>${starTxt(sd(d.n))}</span></div>
+  <h1>${d.title}</h1><p class="sub">Pehle ye padho, phir quiz do.</p>
+  <div class="note">${d.note}</div>
+  <button class="btn main" style="margin-top:18px" onclick="startDay(${d.n})">🚀 Quiz shuru karein (${d.qs.length} questions)</button>`;
+}
+
+/* ---------- quiz starters ---------- */
+function begin(o){
+  if(quiz && quiz.iv) clearInterval(quiz.iv);
+  quiz = Object.assign({n:0, score:0, picked:null, bonus:0}, o);
+  view = "quiz"; render(); window.scrollTo(0,0); speakQ();
+}
+function speakQ(){ if(quiz && quiz.qs[quiz.n]) speak(quiz.qs[quiz.n].q); }
+function startDay(n){ const d = DAYS[n-1]; begin({mode:"day", key:n, title:"Day "+n, qs:shuffle(d.qs.slice()).map(prep), again:()=>startDay(n)}); }
+function startBoss(si){
+  const pool = [].concat(...SECTIONS[si].days.map(d=>d.qs));
+  begin({mode:"boss", key:si, title:"Boss · "+SECTIONS[si].title, qs:shuffle(pool.slice()).slice(0,10).map(prep), again:()=>startBoss(si)});
+}
+function startDaily(){ begin({mode:"daily", title:"Daily Challenge", qs:shuffle(ALLQ.slice()).slice(0,5).map(prep), again:()=>startDaily()}); }
+function startRevision(){
+  let pool = ALLQ.filter(q=>sd(parseInt(q.id.slice(1)))>=1);
+  if(pool.length<4) pool = ALLQ.slice();
+  begin({mode:"revision", title:"Quick Revision", qs:shuffle(pool.slice()).slice(0,10).map(prep), again:()=>startRevision()});
+}
+function startMistakes(){
+  const pool = S.mist.map(id=>QMAP[id]).filter(Boolean);
+  if(!pool.length){ askInfo("Abhi koi galti save nahi hai. Bahut badhiya! 👏"); return; }
+  begin({mode:"mistakes", title:"Mistakes Review", qs:shuffle(pool.slice()).slice(0,10).map(prep), again:()=>startMistakes()});
+}
+function startTimer(){
+  const q = {mode:"timer", title:"Timer Round", left:60, qs:shuffle(ALLQ.slice()).map(prep), again:()=>startTimer()};
+  begin(q);
+  quiz.iv = setInterval(()=>{
+    if(!quiz || quiz.mode!=="timer"){ return; }
+    quiz.left--; const e = document.getElementById("tleft"); if(e) e.textContent = quiz.left;
+    if(quiz.left<=0){ clearInterval(quiz.iv); finish(); }
+  },1000);
+}
+
+/* ---------- quiz view ---------- */
+function quizView(){
+  const q = quiz.qs[quiz.n], timer = quiz.mode==="timer";
+  const answered = quiz.picked !== null;
+  let h = `<div class="top"><button onclick="askConfirm('Quiz chhod dein?',()=>go('home'))">✕</button>
+    <span>${quiz.title}${timer?"":" · "+(quiz.n+1)+"/"+quiz.qs.length}</span>
+    <span>${timer?`⏱ <span id="tleft">${quiz.left}</span>s`:"✨ "+S.xp}</span></div>
+    <div class="bar"><i style="width:${timer?(quiz.left/60*100):(quiz.n/quiz.qs.length*100)}%"></i></div>
+    <div class="q">${q.q} <button style="border:0;background:none;font-size:20px" onclick="speakQ()">🔈</button></div>`;
+  if(!timer) h += `<p class="hint">💡 ${q.hint}</p>`;
+  q.o.forEach((o,k)=>{
+    let c = "opt";
+    if(answered){ if(o.ok) c += " ok"; else if(k===quiz.picked) c += " bad"; }
+    h += `<button class="${c}" ${answered?"disabled":""} onclick="pick(${k})">${o.t}</button>`;
+  });
+  if(answered && !timer){
+    const good = q.o[quiz.picked].ok;
+    h += `<div class="exp">${good?"✅ Sahi jawab! +"+XPQ[quiz.mode]+" XP":"❌ Galat jawab. Ye Mistakes mein save ho gaya."}<br>${q.exp}</div>
+    <button class="btn main" style="margin-top:14px" onclick="nextQ()">${quiz.n+1<quiz.qs.length?"Next →":"Result dekhein"}</button>`;
+  }
+  return h;
+}
+function pick(k){
+  if(!quiz || quiz.picked!==null) return;
+  const Qn = quiz.qs[quiz.n]; quiz.picked = k;
+  const ok = Qn.o[k].ok;
+  if(ok){ quiz.score++; S.xp += XPQ[quiz.mode]; if(quiz.mode==="mistakes") S.mist = S.mist.filter(x=>x!==Qn.id); }
+  else if(!S.mist.includes(Qn.id)) S.mist.push(Qn.id);
+  beep(ok); save(); render();
+  if(quiz.mode==="timer") setTimeout(()=>{ if(quiz && quiz.mode==="timer" && quiz.picked!==null) nextQ(); }, 600);
+}
+function nextQ(){
+  if(!quiz) return;
+  quiz.n++; quiz.picked = null;
+  if(quiz.n >= quiz.qs.length){
+    if(quiz.mode==="timer") quiz.qs = quiz.qs.concat(shuffle(ALLQ.slice()).map(prep));
+    else { finish(); return; }
+  }
+  render(); window.scrollTo(0,0); speakQ();
+}
+
+/* ---------- finish + result ---------- */
+function finish(){
+  if(quiz.iv) clearInterval(quiz.iv);
+  const total = quiz.mode==="timer" ? quiz.n+(quiz.picked!==null?1:0) : quiz.qs.length;
+  const pct = total ? quiz.score/total : 0;
+  quiz.total = total; quiz.pct = pct; quiz.pass = true;
+  if(quiz.mode==="day"){
+    const st = pct>=1?3 : pct>=.75?2 : pct>=.5?1 : 0;
+    quiz.stars = st; quiz.pass = st>=1;
+    const prev = sd(quiz.key);
+    if(st>prev){ S.days[quiz.key] = st; if(st===3){ S.xp+=20; quiz.bonus=20; } }
+  } else if(quiz.mode==="boss"){
+    quiz.pass = pct>=.7;
+    if(quiz.pass && !S.boss[quiz.key]){ S.boss[quiz.key] = new Date().toLocaleDateString("en-IN"); S.xp+=50; quiz.bonus=50; }
+  } else if(quiz.mode==="daily"){
+    if(pct>=.6 && S.daily!==today()){ S.daily = today(); S.xp+=30; quiz.bonus=30; } else quiz.pass = pct>=.6;
+  } else if(quiz.mode==="timer"){
+    if(quiz.score>S.best){ S.best = quiz.score; quiz.newBest = true; }
+  }
+  fanfare(quiz.pass); save(); view="result"; render(); window.scrollTo(0,0);
+}
+function resultView(){
+  const q = quiz;
+  let icon = q.pass ? "🎉" : "💪", head = q.pass ? "Badhai ho!" : "Thoda aur practice karo";
+  let extra = "", nextBtn = "";
+  if(q.mode==="day"){
+    icon = q.stars===3?"🏆":icon;
+    extra = `<div class="stars" style="font-size:36px">${starTxt(q.stars)}</div>`;
+    const nd = DAYS[q.key];
+    if(q.pass && nd && nd.sec===DAYS[q.key-1].sec) nextBtn = `<button class="btn main" onclick="openDay(${nd.n})">Next Day →</button>`;
+    else if(q.pass) nextBtn = `<button class="btn main" onclick="startBoss(${DAYS[q.key-1].sec})">👹 Boss Challenge →</button>`;
+  } else if(q.mode==="boss"){
+    icon = q.pass?"🎓":"👹"; head = q.pass?"Boss haar gaya! Certificate mila 🎓":"Boss jeet gaya, dobara koshish karo";
+    if(q.pass) nextBtn = `<button class="btn main" onclick="certIdx=${q.key};go('cert')">🎓 Certificate dekhein</button>`;
+  } else if(q.mode==="timer"){
+    icon="⏱"; head = q.newBest ? "Naya record! 🔥" : "Time khatam!";
+    extra = `<p class="sub">${q.score} sahi jawab · Best: ${S.best}</p>`;
+  }
+  return `<div class="center"><div class="big">${icon}</div><h1>${head}</h1>
+  <p class="sub">Score: ${q.score}/${q.total}${q.bonus?` · Bonus +${q.bonus} XP`:""}</p>${extra}
+  <div style="margin-top:22px">${nextBtn}
+  <button class="btn" style="margin-top:10px" onclick="quiz.again()">🔁 Dobara khelo</button>
+  <button class="btn" style="margin-top:10px" onclick="go('levels')">🗺️ Levels</button>
+  <button class="btn" style="margin-top:10px" onclick="go('home')">🏠 Home</button></div></div>`;
+}
+
+/* ---------- certificates ---------- */
+function certs(){
+  let h = `<div class="top"><button onclick="go('home')">←</button><span>Certificates</span><span></span></div><h1>🎓 Certificates</h1><p class="sub">Har section ka Boss Challenge jeeto, certificate pao.</p><div class="list">`;
+  SECTIONS.forEach((s,si)=>{
+    const got = !!S.boss[si];
+    h += `<div class="card" ${got?`onclick="certIdx=${si};go('cert')"`:""}><span>${s.icon} <b>${s.title}</b></span><span>${got?"✅ "+S.boss[si]:"🔒"}</span></div>`;
+  });
+  return h + `</div>`;
+}
+function certView(){
+  const s = SECTIONS[certIdx];
+  return `<div class="top"><button onclick="go('certs')">←</button><span></span><span></span></div>
+  <div class="cert"><div style="font-size:44px">🎓</div><div style="letter-spacing:3px;font-size:13px;color:var(--mute)">CERTIFICATE OF COMPLETION</div>
+  <h2>${APP_TITLE}</h2><div>Ye certificate diya jata hai</div>
+  <div class="nm">${S.name}</div>
+  <div>ko <b>${s.title}</b> section safaltapurvak complete karne ke liye</div>
+  <div style="margin-top:14px;color:var(--mute);font-size:14px">${S.boss[certIdx]} · ${ISSUER}</div><div style="margin-top:6px;font-size:13px;color:var(--main);font-weight:700">Made by ${AUTHOR}</div></div>
+  <p class="hint center" style="margin-top:12px">Screenshot lekar share kar sakte hain.</p>`;
+}
+
+touchStreak();
+render();
+</script>
+</body>
+</html>
